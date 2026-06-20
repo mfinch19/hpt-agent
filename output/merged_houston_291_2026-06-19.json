@@ -1,0 +1,78 @@
+{
+  "date": "2026-06-19",
+  "metro": "houston",
+  "drg": "291",
+  "drg_desc": "HEART FAILURE AND SHOCK WITH MCC",
+  "hospital_order": [
+    "Houston Methodist",
+    "Mem Hermann Mem City",
+    "Memorial Hermann TMC"
+  ],
+  "mrf_rates": {
+    "Houston Methodist": {
+      "Aetna Medicare Adv": 11904.98,
+      "BCBS Other": 23175.68,
+      "BCBS Medicare Adv": 11729.04,
+      "Cigna Commercial": 22798.77,
+      "Cigna Medicare Adv": 14661.3,
+      "Humana Commercial": 4308.32,
+      "Humana Medicare Adv": 11729.04,
+      "UHC Medicare Adv": 11963.62
+    },
+    "Memorial Hermann TMC": {
+      "BCBS Other": 33493.69,
+      "Aetna Commercial": 29086.63,
+      "Aetna Medicare Adv": 17628.26,
+      "BCBS Medicare Adv": 17628.26,
+      "Cigna Medicare Adv": 17628.26,
+      "Humana Medicare Adv": 17628.26,
+      "UHC Commercial": 28205.22,
+      "UHC Medicare Adv": 17628.26
+    },
+    "Mem Hermann Mem City": {
+      "BCBS Other": 24628.28,
+      "Aetna Commercial": 21387.71,
+      "Aetna Medicare Adv": 12962.25,
+      "BCBS Medicare Adv": 12962.25,
+      "Cigna Medicare Adv": 12962.25,
+      "Humana Medicare Adv": 12962.25,
+      "UHC Commercial": 20739.6,
+      "UHC Medicare Adv": 12962.25
+    }
+  },
+  "medicare": {
+    "450068": {
+      "hospital_name": "Memorial Hermann Texas Medical Center",
+      "city": "Houston",
+      "state": "TX",
+      "discharge_count": 182,
+      "avg_billed": 75110.24,
+      "avg_total_paid": 16815.72,
+      "avg_medicare_paid": 13104.12
+    },
+    "450358": {
+      "hospital_name": "Houston Methodist Hospital",
+      "city": "Houston",
+      "state": "TX",
+      "discharge_count": 513,
+      "avg_billed": 91730.46,
+      "avg_total_paid": 14275.93,
+      "avg_medicare_paid": 10536.67
+    },
+    "450610": {
+      "hospital_name": "Memorial Hermann Memorial City Medical Center",
+      "city": "Houston",
+      "state": "TX",
+      "discharge_count": 162,
+      "avg_billed": 50517.95,
+      "avg_total_paid": 11480.33,
+      "avg_medicare_paid": 10060.28
+    }
+  },
+  "hospital_providers": {
+    "Houston Methodist": "450358",
+    "Memorial Hermann TMC": "450068",
+    "Mem Hermann Mem City": "450610"
+  },
+  "drg_desc_short": "heart failure"
+}

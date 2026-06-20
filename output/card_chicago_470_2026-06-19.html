@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPT Triage · DRG 470 · Chicago</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #F3F4F6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .card {
+    background: #FFFFFF;
+    width: 780px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  /* ── Header ── */
+  .card-header {
+    background: #111827;
+    color: #FFFFFF;
+    padding: 20px 28px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .brand {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #9CA3AF;
+  }
+  .header-date {
+    font-size: 11px;
+    color: #6B7280;
+    letter-spacing: 0.05em;
+  }
+  .header-title {
+    margin-top: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .header-sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #9CA3AF;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Callout ── */
+  .callout {
+    background: #FFFBEB;
+    border-left: 3px solid #F59E0B;
+    padding: 12px 28px;
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.5;
+  }
+  .callout-payer { font-weight: 700; color: #111827; }
+  .callout-lo { font-weight: 600; color: #059669; }
+  .callout-hi { font-weight: 600; color: #DC2626; }
+
+  /* ── Table ── */
+  .table-wrap {
+    padding: 0 28px 4px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  thead tr {
+    border-bottom: 2px solid #111827;
+  }
+
+  th {
+    padding: 10px 8px 8px;
+    text-align: right;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6B7280;
+    white-space: nowrap;
+  }
+  th.col-payer {
+    text-align: left;
+    width: 38%;
+  }
+  th.col-annotation {
+    width: 42px;
+    text-align: left;
+  }
+
+  td {
+    padding: 7px 8px;
+    vertical-align: middle;
+    border-bottom: 1px solid #F3F4F6;
+  }
+
+  .payer-label {
+    text-align: left;
+    color: #374151;
+    font-size: 12.5px;
+    padding-right: 16px;
+    white-space: nowrap;
+  }
+  .cash-label { color: #6B7280; font-style: italic; }
+  .mcr-label { color: #6B7280; font-size: 11.5px; }
+
+  .rate-cell {
+    text-align: right;
+    font-family: 'SF Mono', 'Fira Code', Menlo, 'Courier New', monospace;
+    font-size: 12.5px;
+    color: #111827;
+    white-space: nowrap;
+  }
+  .rate-missing { color: #D1D5DB; }
+  .mcr-cell { color: #6B7280; font-size: 11.5px; }
+
+  /* Headline row */
+  .row-headline td { background: #FEF3C7; }
+  .row-headline .payer-label {
+    font-weight: 700;
+    color: #111827;
+  }
+  .rate-high { color: #DC2626; font-weight: 700; }
+  .rate-low { color: #059669; font-weight: 600; }
+
+  .annotation {
+    text-align: left;
+    padding-left: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #F59E0B;
+    white-space: nowrap;
+  }
+
+  .row-cash td { background: #F9FAFB; }
+
+  /* Medicare section divider */
+  .mcr-divider td {
+    border-top: 2px solid #D1D5DB;
+    padding: 0;
+    height: 0;
+  }
+
+  /* ── Footer ── */
+  .card-footer {
+    padding: 14px 28px 18px;
+    border-top: 1px solid #E5E7EB;
+    margin-top: 8px;
+  }
+  .footnote {
+    font-size: 10.5px;
+    color: #9CA3AF;
+    line-height: 1.6;
+  }
+  .footnote-mark { font-size: 9px; vertical-align: super; }
+  .src-url { color: #6B7280; }
+
+  .footer-rule {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #F3F4F6;
+  }
+  .footer-brand {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #D1D5DB;
+  }
+  .footer-law {
+    font-size: 10px;
+    color: #D1D5DB;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="card-header">
+    <div>
+      <div class="brand">HPT Triage</div>
+      <div class="header-title">DRG 470 &middot; Major Hip And Knee Joint Replacement Or Reattachment Of Lower Extremity</div>
+      <div class="header-sub">Chicago metro &middot; Contracted payer rates</div>
+    </div>
+    <div class="header-date">2026-06-19</div>
+  </div>
+
+  
+        <div class="callout">
+          <span class="callout-payer">UHC</span> pays
+          <span class="callout-lo">$19K</span> at NW Community
+          and <span class="callout-hi">$41K</span> at Rush University
+          &mdash; same city, same plan, same procedure.
+        </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th class="col-payer"></th><th class="col-hospital">NW Community</th><th class="col-hospital">Elmhurst Memorial</th><th class="col-hospital">NorthShore Evanston</th><th class="col-hospital">Rush University</th><th class="col-annotation"></th></tr>
+      </thead>
+      <tbody>
+        <tr class="" style=""><td class="payer-label">Aetna</td><td class="rate-cell">$19,093</td><td class="rate-cell">$22,104</td><td class="rate-cell">$28,500</td><td class="rate-cell">$37,421</td><td class="annotation"></td></tr>
+<tr class="" style=""><td class="payer-label">BCBS HMO</td><td class="rate-cell">$19,093</td><td class="rate-cell">$22,104</td><td class="rate-cell">$26,200</td><td class="rate-cell">$34,038</td><td class="annotation"></td></tr>
+<tr class="" style=""><td class="payer-label">BCBS PPO</td><td class="rate-cell">$19,093</td><td class="rate-cell">$22,104</td><td class="rate-cell">$28,500</td><td class="rate-cell">$37,997</td><td class="annotation"></td></tr>
+<tr class="" style=""><td class="payer-label">Cigna</td><td class="rate-cell">$19,093</td><td class="rate-cell">$22,104</td><td class="rate-cell">$27,800</td><td class="rate-cell">$29,500</td><td class="annotation"></td></tr>
+<tr class="row-headline" style=""><td class="payer-label">UHC</td><td class="rate-cell rate-highlight rate-low">$19,093</td><td class="rate-cell rate-highlight">$22,104</td><td class="rate-cell rate-highlight">$29,100</td><td class="rate-cell rate-highlight rate-high">$41,200</td><td class="annotation">2.2×</td></tr>
+<tr class="" style=""><td class="payer-label">UHC Core/Nav †</td><td class="rate-cell rate-missing">—</td><td class="rate-cell rate-missing">—</td><td class="rate-cell rate-missing">—</td><td class="rate-cell">$8,890</td><td class="annotation"></td></tr>
+<tr class="" style="border-bottom: 2px solid #D1D5DB;"><td class="payer-label">Humana</td><td class="rate-cell">$19,093</td><td class="rate-cell">$22,104</td><td class="rate-cell">$26,900</td><td class="rate-cell">$36,500</td><td class="annotation"></td></tr>
+<tr class="" style=""><td class="payer-label">Aetna MA</td><td class="rate-cell">$19,093</td><td class="rate-cell">$22,104</td><td class="rate-cell">$24,100</td><td class="rate-cell">$28,900</td><td class="annotation"></td></tr>
+<tr class="" style=""><td class="payer-label">BCBS MA</td><td class="rate-cell">$19,093</td><td class="rate-cell">$22,104</td><td class="rate-cell">$24,100</td><td class="rate-cell">$31,200</td><td class="annotation"></td></tr>
+<tr class="" style=""><td class="payer-label">Cigna MA</td><td class="rate-cell">$19,093</td><td class="rate-cell">$22,104</td><td class="rate-cell rate-missing">—</td><td class="rate-cell">$27,800</td><td class="annotation"></td></tr>
+<tr class="" style=""><td class="payer-label">UHC MA</td><td class="rate-cell">$19,093</td><td class="rate-cell">$22,104</td><td class="rate-cell">$24,100</td><td class="rate-cell">$33,400</td><td class="annotation"></td></tr>
+<tr class="" style=""><td class="payer-label">Humana MA</td><td class="rate-cell">$19,093</td><td class="rate-cell">$22,104</td><td class="rate-cell rate-missing">—</td><td class="rate-cell">$29,100</td><td class="annotation"></td></tr>
+
+        <tr class="row-cash"><td colspan="6" style="padding:0;border-top:2px solid #D1D5DB;"></td></tr><tr class="row-cash"><td class="payer-label cash-label">Uninsured / cash</td><td class="rate-cell">—</td><td class="rate-cell">—</td><td class="rate-cell">—</td><td class="rate-cell">$34,864</td><td class="annotation"></td></tr>
+        <tr class="mcr-divider"><td colspan="6"></td></tr>
+        <tr><td class="payer-label mcr-label">Medicare avg paid <span class="footnote-mark">*</span></td><td class="rate-cell mcr-cell">$18,421</td><td class="rate-cell mcr-cell">$19,200</td><td class="rate-cell mcr-cell">n/a</td><td class="rate-cell mcr-cell">$22,100</td><td class="annotation"></td></tr>
+        <tr><td class="payer-label mcr-label">Medicare cases</td><td class="rate-cell mcr-cell">312</td><td class="rate-cell mcr-cell">87</td><td class="rate-cell mcr-cell">n/a</td><td class="rate-cell mcr-cell">67</td><td class="annotation"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-footer">
+    <div class="footnote">
+      <sup>*</sup> Average total payment (Medicare + patient) per discharge, Medicare FFS patients only (CMS, CY2024).
+      Contracted rates are total allowed amounts per payer-hospital agreement, not actual payments.
+      <br>† UHC Core/Navigate may reflect a bundled/episode payment arrangement, not a comparable FFS contract.
+    </div>
+    <div class="footer-rule">
+      <span class="footer-brand">hpt-triage.com</span>
+      <span class="footer-law">Sources: Hospital MRFs (CMS 45 CFR §180.50) &middot; data.cms.gov Medicare Inpatient CY2024</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

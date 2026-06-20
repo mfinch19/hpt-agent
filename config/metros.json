@@ -1,0 +1,55 @@
+{
+  "chicago": [
+    {
+      "name": "NW Community",
+      "city": "Arlington Heights",
+      "mrf_url": "https://www.endeavorhealth.org/362340313_1770531600_northwest-community-hospital_standardcharges.json",
+      "mrf_format": "endeavor_json",
+      "cms_provider_id": "140010"
+    },
+    {
+      "name": "Elmhurst Memorial",
+      "city": "Elmhurst",
+      "mrf_url": "https://www.endeavorhealth.org/362167784_1548306343_elmhurst-memorial-hospital_standardcharges.json",
+      "mrf_format": "endeavor_json",
+      "cms_provider_id": "140008"
+    },
+    {
+      "name": "NorthShore Evanston",
+      "city": "Evanston",
+      "mrf_url": "https://www.endeavorhealth.org/362167060_1184670549_endeavor-health-clinical-operations_standardcharges.json",
+      "mrf_format": "endeavor_json",
+      "cms_provider_id": "140010"
+    },
+    {
+      "name": "Rush University",
+      "city": "Chicago",
+      "mrf_url": "https://apps.para-hcfs.com/PTT/FinalLinks/Reports.aspx?dbName=dbRUMCCHICAGOIL&type=CDMWithoutLabel&fileType=CSV",
+      "mrf_format": "para_hcfs_csv",
+      "cms_provider_id": "140119"
+    }
+  ],
+  "houston": [
+    {
+      "name": "Houston Methodist",
+      "city": "Houston",
+      "mrf_url": "https://www.houstonmethodist.org/-/media/files/patient-resources/74110155_the-methodist-hospital_standardcharges.ashx",
+      "mrf_format": "endeavor_json",
+      "cms_provider_id": "450358"
+    },
+    {
+      "name": "Memorial Hermann TMC",
+      "city": "Houston",
+      "mrf_url": "https://memorialhermann.org/-/media/memorial-hermann/org/files/patients-and-visitors/cms-standard-hospital-charges/741152597_memorial-hermann-texas-medical-center_standardcharges.csv",
+      "mrf_format": "para_hcfs_csv",
+      "cms_provider_id": "450068"
+    },
+    {
+      "name": "Mem Hermann Mem City",
+      "city": "Houston",
+      "mrf_url": "https://memorialhermann.org/-/media/memorial-hermann/org/files/patients-and-visitors/cms-standard-hospital-charges/741152597_memorial-hermann-memorial-city-medical-center_standardcharges.csv",
+      "mrf_format": "para_hcfs_csv",
+      "cms_provider_id": "450610"
+    }
+  ]
+}
